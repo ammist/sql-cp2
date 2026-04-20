@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Playground</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 class="sr-only">Interactive SQL playground with products, product_tag, and orders tables. Write and run queries in the editor below.</h2>
+
+<div class="sql-wrap">
+  <div class="top-bar">
+    <h1>SQL playground</h1>
+    <span class="badge" id="db-status">Loading...</span>
+  </div>
+
+  <div class="layout">
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="panel">
+        <div class="panel-head">Schema</div>
+        <div class="schema-table">
+          <div class="schema-table-name">products <span>5 cols</span></div>
+          <div class="schema-col"><span>id</span><span class="type">INTEGER</span></div>
+          <div class="schema-col"><span>name</span><span class="type">TEXT</span></div>
+          <div class="schema-col"><span>price</span><span class="type">REAL</span></div>
+          <div class="schema-col"><span>category</span><span class="type">TEXT</span></div>
+          <div class="schema-col" style="margin-bottom:8px"><span>image_url</span><span class="type">TEXT</span></div>
+        </div>
+        <div style="border-top:0.5px solid var(--color-border-tertiary)" class="schema-table">
+          <div class="schema-table-name">product_tag <span>2 cols</span></div>
+          <div class="schema-col"><span>product_id</span><span class="type">INTEGER</span></div>
+          <div class="schema-col" style="margin-bottom:8px"><span>tag</span><span class="type">TEXT</span></div>
+        </div>
+        <div style="border-top:0.5px solid var(--color-border-tertiary)" class="schema-table">
+          <div class="schema-table-name">orders <span>5 cols</span></div>
+          <div class="schema-col"><span>order_id</span><span class="type">INTEGER</span></div>
+          <div class="schema-col"><span>product_id</span><span class="type">INTEGER</span></div>
+          <div class="schema-col"><span>quantity</span><span class="type">INTEGER</span></div>
+          <div class="schema-col"><span>date</span><span class="type">TEXT</span></div>
+          <div class="schema-col" style="margin-bottom:8px"><span>customer_name</span><span class="type">TEXT</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">Challenges</div>
+        <div class="challenge-list">
+          <button class="challenge-btn" onclick="loadChallenge(0)">
+            <div class="challenge-num">Challenge 1</div>
+            Find all products under $40
+          </button>
+          <button class="challenge-btn" onclick="loadChallenge(1)">
+            <div class="challenge-num">Challenge 2</div>
+            Find all products in the food category
+          </button>
+          <button class="challenge-btn" onclick="loadChallenge(2)">
+            <div class="challenge-num">Challenge 3</div>
+            Find all products tagged "snack"
+          </button>
+          <button class="challenge-btn" onclick="loadChallenge(3)">
+            <div class="challenge-num">Challenge 4</div>
+            Find other tags on products tagged "snack"
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="editor-panel">
+      <div class="editor-box">
+        <textarea id="sql-editor" spellcheck="false" placeholder="-- Write your SQL query here and click Run
+SELECT * FROM products LIMIT 10;"></textarea>
+        <div class="editor-footer">
+          <span id="status">Ready</span>
+          <button id="run-btn" onclick="runQuery()">Run query</button>
+        </div>
+      </div>
+      <div class="results-box">
+        <div class="results-head">
+          <span>Results</span>
+          <span id="row-count"></span>
+        </div>
+        <div class="results-inner" id="results-inner">
+          <div class="empty-state">Run a query to see results</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.2/sql-wasm.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

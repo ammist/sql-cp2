@@ -1,6 +1,6 @@
 # SQL Playground
 
-A browser-based SQL learning tool powered by [sql.js](https://sql.js.org/) (SQLite compiled to WebAssembly). No server required — everything runs locally in the page.
+A browser-based SQL learning tool backed by a local Node/Express server and a persistent SQLite database.
 
 ## Features
 
@@ -14,11 +14,20 @@ A browser-based SQL learning tool powered by [sql.js](https://sql.js.org/) (SQLi
 
 - `index.html` — page structure
 - `style.css` — styles and color theme
-- `script.js` — database setup and query execution logic
+- `script.js` — query execution and UI logic
+- `server.js` — Express server and SQLite database
+- `package.json` — Node dependencies
 
 ## Usage
 
-Open `index.html` in a browser. No build step or local server needed.
+```bash
+npm install
+npm start
+```
+
+Then open [http://localhost:3000](http://localhost:3000) in a browser.
+
+Data is stored in `playground.db` and persists between server restarts. The database is seeded automatically on first run.
 
 ## Credits
 

@@ -3,9 +3,16 @@ let db = null;
 const challenges = [
   "SELECT *\nFROM products\nWHERE price < 40;",
   "SELECT *\nFROM products\nWHERE category = 'food';",
-  "SELECT p.*\nFROM products p\nJOIN product_tag pt ON p.id = pt.product_id\nWHERE pt.tag = 'snack';",
-  "SELECT DISTINCT pt2.tag\nFROM product_tag pt1\nJOIN product_tag pt2 ON pt1.product_id = pt2.product_id\nWHERE pt1.tag = 'snack'\n  AND pt2.tag != 'snack';"
+  "SELECT p.*\nFROM products p, product_tag pt\nWHERE p.id = pt.product_id\nAND pt.tag = 'snack';",
+  "SELECT DISTINCT tag\nFROM product_tag\nWHERE product_id IN (\n  SELECT product_id FROM product_tag WHERE tag = 'snack'\n)\n  AND tag != 'snack';",
+  "SELECT o.*\nFROM orders o\nJOIN products p ON o.product_id = p.id\nWHERE p.name = 'Dark Chocolate Bar';"
 ];
+
+function viewTable(name) {
+  const editor = document.getElementById('sql-editor');
+  editor.value = `SELECT * FROM ${name};`;
+  runQuery();
+}
 
 function loadChallenge(i) {
   document.getElementById('sql-editor').value = challenges[i];
@@ -28,7 +35,7 @@ async function initDB() {
   db.run(`CREATE TABLE product_tag (product_id INTEGER, tag TEXT);`);
 
   db.run(`CREATE TABLE orders (
-    order_id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY,
     product_id INTEGER,
     quantity INTEGER,
     date TEXT,

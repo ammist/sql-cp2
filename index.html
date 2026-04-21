@@ -8,7 +8,7 @@
 </head>
 <body>
 
-<h2 class="sr-only">Interactive SQL playground with products, product_tag, and orders tables. Write and run queries in the editor below.</h2>
+<p class="sr-only">Interactive SQL playground with products, product_tag, and orders tables. Write and run queries in the editor below.</p>
 
 <div class="sql-wrap">
   <div class="top-bar">
@@ -21,7 +21,7 @@
       <div class="panel">
         <div class="panel-head">Schema</div>
         <div class="schema-table">
-          <div class="schema-table-name">products <span>5 cols</span></div>
+          <div class="schema-table-name" onclick="viewTable('products')">products <span>5 cols</span></div>
           <div class="schema-col"><span>id</span><span class="type">INTEGER</span></div>
           <div class="schema-col"><span>name</span><span class="type">TEXT</span></div>
           <div class="schema-col"><span>price</span><span class="type">REAL</span></div>
@@ -29,13 +29,13 @@
           <div class="schema-col" style="margin-bottom:8px"><span>image_url</span><span class="type">TEXT</span></div>
         </div>
         <div style="border-top:0.5px solid var(--color-border-tertiary)" class="schema-table">
-          <div class="schema-table-name">product_tag <span>2 cols</span></div>
+          <div class="schema-table-name" onclick="viewTable('product_tag')">product_tag <span>2 cols</span></div>
           <div class="schema-col"><span>product_id</span><span class="type">INTEGER</span></div>
           <div class="schema-col" style="margin-bottom:8px"><span>tag</span><span class="type">TEXT</span></div>
         </div>
         <div style="border-top:0.5px solid var(--color-border-tertiary)" class="schema-table">
-          <div class="schema-table-name">orders <span>5 cols</span></div>
-          <div class="schema-col"><span>order_id</span><span class="type">INTEGER</span></div>
+          <div class="schema-table-name" onclick="viewTable('orders')">orders <span>5 cols</span></div>
+          <div class="schema-col"><span>id</span><span class="type">INTEGER</span></div>
           <div class="schema-col"><span>product_id</span><span class="type">INTEGER</span></div>
           <div class="schema-col"><span>quantity</span><span class="type">INTEGER</span></div>
           <div class="schema-col"><span>date</span><span class="type">TEXT</span></div>
@@ -61,6 +61,10 @@
           <button class="challenge-btn" onclick="loadChallenge(3)">
             <div class="challenge-num">Challenge 4</div>
             Find other tags on products tagged "snack"
+          </button>
+          <button class="challenge-btn" onclick="loadChallenge(4)">
+            <div class="challenge-num">Challenge 5</div>
+            Find all the orders that contained a Dark Chocolate Bar
           </button>
         </div>
       </div>
